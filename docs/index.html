@@ -4,72 +4,124 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#151412">
-<title>飞钞开场 · 动效预览</title>
-<style>
-*{box-sizing:border-box}
-:root{color-scheme:dark;--gold:#e9c18b;--dim:#b4aea4}
-body{margin:0;background:#151412;color:#faf4e8;font:15px/1.5 system-ui,"PingFang SC",sans-serif;min-height:100svh;display:grid;place-items:center}
-main{width:min(1100px,92vw,calc((100svh - 195px)*16/9));min-width:min(92vw,520px);padding:25px 0}
-header,footer,.group{display:flex;align-items:center;justify-content:space-between;gap:10px}
-header{align-items:end;margin-bottom:18px}
-h1{font:900 clamp(26px,3vw,38px)/1.12 "Songti SC",STSong,serif;letter-spacing:.06em;margin:0}
-small{color:var(--dim);font:12px/1.5 ui-monospace,monospace;letter-spacing:.06em}
-.tag{display:flex;align-items:center;color:var(--gold);font-size:12px;letter-spacing:.16em;margin-bottom:9px}
-.tag:before{content:"";background:currentColor;width:20px;height:2px;margin-right:9px}
-video{display:block;width:100%;aspect-ratio:16/9;border-radius:9px;background:#080807;box-shadow:0 12px 44px #0003}
-footer{margin-top:16px;flex-wrap:wrap}
-button,a{font:inherit;font-size:14px;color:inherit}
-button{background:#252420;border:1px solid #454139;border-radius:7px;padding:9px 15px;min-height:42px;cursor:pointer}
-button:hover,button:focus-visible{border-color:var(--gold)}
-button[aria-pressed=true]{background:var(--gold);color:#201a12;border-color:var(--gold)}
-.group{gap:6px}
-#rates button{font-variant-numeric:tabular-nums;min-width:61px}
-a{color:var(--gold)}
-@media(max-width:540px){main{width:94vw;min-width:0}header{margin-bottom:13px}small{font-size:10px}button{padding:8px 10px;font-size:13px}#rates button{min-width:47px}.group{gap:4px}footer{gap:6px}}
-@media(max-height:500px) and (orientation:landscape){main{min-width:0;width:min(94vw,calc((100svh - 68px)*16/9));padding:4px 0}header{display:none}footer{margin-top:6px}button{min-height:34px;padding:5px 10px}}
-</style>
+<meta name="theme-color" content="#111711">
+<title>动效放映厅</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/screen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="cinema.css">
 </head>
 <body>
-<main>
-<header><div><div class="tag">动效预览　/　01</div><h1>飞钞开场</h1></div><small>3.20 s　·　1080p　·　30 fps</small></header>
-<video id="film" controls autoplay muted loop playsinline webkit-playsinline preload="auto" poster="cover.jpg" src="preview.mp4" aria-label="飞钞开场，3.2 秒循环预览"></video>
-<footer>
-<div class="group"><button id="again">重播</button><button id="sound">开启声音</button></div>
-<div class="group" id="rates" role="group" aria-label="播放速度"><button data-speed="0.25">0.25×</button><button data-speed="0.5">0.5×</button><button data-speed="1" aria-pressed="true">1×</button></div>
-</footer>
-<p hidden id="hint"></p>
+<svg aria-hidden="true" width="0" height="0" style="position:fixed" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="saveIcon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.3Q6 2.9 7.3 3.6L20.2 11.1Q21.6 12 20.2 12.9L7.3 20.4Q6 21.1 6 19.7Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M5 5v14M19 5l-10 7 10 7z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7z"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><path d="M3.8 4v6H10M4 10a8.4 8.4 0 1 1 .8 6"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M2 9h4l5-4v14l-5-4H2zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="loud" viewBox="0 0 24 24"><path d="M2 9h4l5-4v14l-5-4H2zM15 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M8 4v5H3m18 0h-5V4M3 15h5v5m8 0v-5h5"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="loop" viewBox="0 0 24 24"><path d="M20 11V9a3 3 0 0 0-3-3H4m3-3L4 6l3 3m-3 4v2a3 3 0 0 0 3 3h13m-3-3 3 3-3 3"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M1 12q11-15 22 0Q12 27 1 12z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+<symbol id="key" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.2M8.5 9h.2m3.4 0h.2m3.3 0h.2M19 9h.2M5 12h.2m3.3 0h.2m3.4 0h.2m3.3 0h.2M19 12h.2M8 15.4h8"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="following" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</defs></svg>
+<main id="room">
+  <div class="screen" id="screen">
+    <div id="picture">
+      
+      <canvas id="stage" width="1920" height="1080"></canvas>
+    </div>
+    <div class="shade"></div>
+  </div>
+  <header>
+    <div class="tools"><button id="library"><svg><use href="#grid"/></svg>总览</button>
+<button id="add"><svg><use href="#plus"/></svg>添加转场</button></div>
+<nav aria-label="放映室">
+      <button id="clean" aria-label="纯净观看" title="纯净观看 (H)"><svg><use href="#eye"/></svg></button>
+      <button id="keys" aria-label="快捷键" title="快捷键 (?)"><svg><use href="#key"/></svg></button>
+      <button id="tuneButton" aria-expanded="false"><svg><use href="#tune"/></svg>调节</button>
+<button id="saveButton"><svg><use href="#saveIcon"/></svg>导出</button>
+</nav>
+  </header>
+  <section class="info" aria-label="作品信息">
+    <div class="titleline"><h1 id="title"></h1></div>
+    <p><strong id="method"></strong><span id="detail"></span></p>
+  </section>
+  <div id="browse" hidden>
+    <button id="prevWork" aria-label="上一部"><svg><use href="#prev"/></svg></button>
+    <button id="nextWork" aria-label="下一部"><svg><use href="#following"/></svg></button>
+  </div>
+  <div class="deck">
+    <div class="strip-top">
+      <div class="counter"><i></i><span id="frame">001</span><span class="dim">/</span><span id="count">096</span> 帧 <em></em><span id="fps"></span></div>
+      <button id="segment" aria-pressed="false"><svg><use href="#loop"/></svg><span>循环转场</span></button>
+    </div>
+    <div id="track" role="slider" aria-label="逐帧胶片，拖动或按方向键" aria-valuemin="1" aria-valuenow="1" tabindex="0">
+      <canvas id="strip"></canvas>
+      <span id="zone" title="点按循环转场"></span>
+      <span id="needle"></span><output id="tip" hidden></output>
+    </div>
+    <div class="controls">
+      <div class="time"><time id="time"></time><span>/</span><time id="duration"></time></div>
+      <div class="transport">
+        <button id="again" aria-label="转场重播" title="转场重播 (R)"><svg><use href="#replay"/></svg></button>
+        <button id="left" aria-label="上一帧" title="上一帧 (←)"><svg><use href="#back"/></svg></button>
+        <button id="toggle" aria-label="播放"><svg><use href="#play"/></svg></button>
+        <button id="right" aria-label="下一帧" title="下一帧 (→)"><svg><use href="#next"/></svg></button>
+        <button id="audio" aria-label="开启声音" title="开启声音 (M)"><svg><use href="#muted"/></svg></button>
+      </div>
+      <div class="options">
+        <div class="speed" role="group" aria-label="播放速度">
+          <button data-rate=".25">0.25×</button><button data-rate=".5">0.5×</button><button data-rate="1" aria-pressed="true">1×</button>
+        </div>
+        <button id="full" aria-label="全屏" title="全屏 (F)"><svg><use href="#expand"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div id="line"><div></div></div>
+  <div id="alert" role="status" hidden></div>
+  <button id="intro" hidden aria-label="跳过开场"><canvas id="notes"></canvas><span>跳过开场　›</span></button>
+  <dialog id="panel"><div class="head"><h2 id="heading"></h2><button id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+  <div id="collection" hidden>
+<div class="find"><input type="search" id="find" placeholder="搜索转场" aria-label="搜索转场"><select id="filter" aria-label="分类"></select></div>
+<div id="works"></div><button id="more">＋ 添加转场</button></div>
+<form id="create" hidden>
+<label>名称<input id="name" maxlength="40" placeholder="给转场起个名字" required></label>
+<label>类型<select id="kind"><option value="ab">A/B 转场</option><option value="clip">视频素材</option><option value="code">代码动效 · 从模板创建</option></select></label>
+<label id="modelRow" hidden>模板<select id="model"></select></label>
+<label id="drop"><svg><use href="#plus"/></svg><b>选择文件或拖到这里</b><span id="guide"></span>
+<input id="files" type="file" accept="image/*,video/*,audio/*" multiple></label>
+<div id="chosen"></div><p id="error" role="alert"></p>
+<p class="muted">仅保存在本机浏览器，清除站点数据会移除作品。</p>
+<button class="primary" id="createBtn" type="submit">添加并预览</button>
+</form>
+<div id="output" hidden>
+<button id="export" hidden>导出 MP4</button><small id="exportNote" hidden></small>
+<button id="zip">导出作品包 .zip</button>
+<button id="json">复制参数 JSON</button><button id="share">复制分享链接</button>
+<p class="muted" id="linkNote"></p><p id="progress" role="status"></p><a id="download" hidden>保存文件</a></div>
+<div id="confirm" hidden><p id="question"></p><button id="remove" class="primary">确认删除</button></div>
+<div id="shortcuts" hidden><p>播放 / 暂停 <kbd>空格</kbd></p><p>逐帧后退 / 前进 <kbd>←　→</kbd></p><p>转场重播 <kbd>R</kbd></p><p>循环转场片段 <kbd>L</kbd></p><p>声音开关 <kbd>M</kbd></p><p>纯净观看 <kbd>H</kbd></p><p>全屏 <kbd>F</kbd></p></div>
+  </dialog>
 </main>
-<script>
-const video=document.querySelector('#film'), sound=document.querySelector('#sound'), hint=document.querySelector('#hint');
-const buttons=document.querySelectorAll('[data-speed]');
-function sync(){
-  sound.textContent=video.muted||!video.volume?'开启声音':'静音';
-  for(const b of buttons)b.setAttribute('aria-pressed',Number(b.dataset.speed)===video.playbackRate);
-}
-function failed(){
-  hint.hidden=false;
-  hint.innerHTML='网页播放器加载失败，<a href="preview.mp4">直接打开视频</a>';
-}
-async function play(){
-  if(video.error){failed();return}
-  try{await video.play()}catch(e){
-    if(e.name==='NotAllowedError'){hint.textContent='轻点视频开始播放';hint.hidden=false}
-    else if(e.name!=='AbortError')failed();
-  }
-}
-video.addEventListener('playing',()=>{hint.hidden=true});
-video.addEventListener('error',failed);
-video.addEventListener('volumechange',sync);
-video.addEventListener('ratechange',sync);
-sound.onclick=()=>{
-  if(video.muted||!video.volume){video.muted=false;if(!video.volume)video.volume=1;play()}
-  else video.muted=true;
-  sync();
-};
-document.querySelector('#again').onclick=()=>{video.currentTime=0;play()};
-for(const b of buttons)b.onclick=()=>{video.playbackRate=Number(b.dataset.speed);sync();play()};
-video.muted=true;sync();play();
-</script>
+<aside id="editor" hidden aria-label="调节动效">
+  <div id="grip"></div>
+  <div class="head"><h2>调节动效</h2><div class="actions"><button id="undo">撤销</button><button id="reset">重置</button><button id="collapse" aria-label="收起调节"><svg><use href="#close"/></svg></button></div></div>
+  <div id="scroll">
+    <div class="presets" id="presets"></div>
+    <div id="fields"></div>
+    <p id="privacy">替换的素材仅在本页使用，不会上传。链接和 JSON 只包含参数。</p>
+  </div>
+  </aside>
+<dialog id="fallback"><button id="done">关闭</button><textarea readonly></textarea></dialog>
+<script type="module" src="room.js"></script>
 </body>
 </html>

@@ -1,0 +1,333 @@
+{
+  "version": 1,
+  "id": "flying-money",
+  "title": "飞钞开场",
+  "type": "code",
+  "tags": [
+    "开场",
+    "遮挡"
+  ],
+  "method": "前景遮挡",
+  "detail": "纸钞翻转扑向镜头，在画面被完全遮住时切镜。",
+  "duration": 3.2,
+  "fps": 30,
+  "ratio": "16:9",
+  "width": 1920,
+  "cut": [
+    2.89,
+    3.2
+  ],
+  "cover": "cover.jpg",
+  "preview": "preview.mp4",
+  "atlas": {
+    "src": "frames.jpg",
+    "columns": 8,
+    "rows": 12
+  },
+  "intro": {
+    "texture": "note"
+  },
+  "module": "effect.js",
+  "files": [
+    "seeds.js"
+  ],
+  "assets": {
+    "hero": {
+      "label": "人物图",
+      "kind": "image",
+      "src": "media/musk.png"
+    },
+    "note": {
+      "label": "钞票图",
+      "kind": "image",
+      "src": "media/bill.png"
+    },
+    "bg": {
+      "label": "背景图",
+      "kind": "image",
+      "src": "media/paper.jpg"
+    },
+    "audio": {
+      "label": "音效",
+      "kind": "audio",
+      "src": "media/foley.wav"
+    },
+    "word": {
+      "label": "大字内容",
+      "kind": "text",
+      "param": "word"
+    }
+  },
+  "groups": [
+    {
+      "title": "常用",
+      "fields": {
+        "count": {
+          "label": "钞票数量",
+          "value": 95,
+          "min": 0,
+          "max": 180,
+          "step": 1,
+          "type": "range"
+        },
+        "size": {
+          "label": "钞票大小",
+          "value": 1,
+          "min": 0.2,
+          "max": 2.5,
+          "step": 0.05,
+          "type": "range"
+        },
+        "speed": {
+          "label": "飞行速度",
+          "value": 1,
+          "min": 0.1,
+          "max": 3,
+          "step": 0.05,
+          "type": "range"
+        },
+        "word": {
+          "type": "text",
+          "label": "大字内容",
+          "value": "钱",
+          "limit": 8
+        },
+        "person": {
+          "label": "人物大小",
+          "value": 1,
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "type": "range"
+        },
+        "volume": {
+          "label": "音效音量",
+          "value": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "type": "range"
+        }
+      }
+    },
+    {
+      "title": "钞票运动",
+      "fields": {
+        "direction": {
+          "label": "飞入方向",
+          "value": "left",
+          "options": {
+            "left": "从右向左",
+            "right": "从左向右",
+            "down": "从上向下",
+            "up": "从下向上"
+          },
+          "type": "select"
+        },
+        "spread": {
+          "label": "飞散范围",
+          "value": 1,
+          "min": 0,
+          "max": 2.5,
+          "step": 0.05,
+          "type": "range"
+        },
+        "spin": {
+          "label": "旋转强度",
+          "value": 1,
+          "min": 0,
+          "max": 3,
+          "step": 0.05,
+          "type": "range"
+        },
+        "flip": {
+          "label": "翻转强度",
+          "value": 1,
+          "min": 0,
+          "max": 3,
+          "step": 0.05,
+          "type": "range"
+        },
+        "blur": {
+          "label": "景深模糊",
+          "value": 1,
+          "min": 0,
+          "max": 3,
+          "step": 0.1,
+          "type": "range"
+        }
+      }
+    },
+    {
+      "title": "大字排版",
+      "fields": {
+        "font": {
+          "label": "字号",
+          "value": 650,
+          "min": 36,
+          "max": 900,
+          "step": 1,
+          "type": "range"
+        },
+        "textX": {
+          "label": "横向位置",
+          "value": 439,
+          "min": 0,
+          "max": 1920,
+          "step": 1,
+          "type": "range"
+        },
+        "textY": {
+          "label": "纵向位置",
+          "value": 487,
+          "min": 0,
+          "max": 1080,
+          "step": 1,
+          "type": "range"
+        },
+        "ink": {
+          "label": "字色",
+          "value": "#30231c",
+          "type": "color"
+        },
+        "appear": {
+          "label": "出现时间 · 秒",
+          "value": 1.26,
+          "min": 0,
+          "max": 3.15,
+          "step": 0.01,
+          "type": "range"
+        }
+      }
+    },
+    {
+      "title": "人物与镜头",
+      "fields": {
+        "x": {
+          "label": "横向位置",
+          "value": 1050,
+          "min": -200,
+          "max": 2120,
+          "step": 1,
+          "type": "range"
+        },
+        "y": {
+          "label": "底边位置",
+          "value": 1080,
+          "min": 0,
+          "max": 1800,
+          "step": 1,
+          "type": "range"
+        },
+        "zoom": {
+          "label": "推拉幅度",
+          "value": 390,
+          "min": -500,
+          "max": 920,
+          "step": 5,
+          "type": "range"
+        }
+      }
+    },
+    {
+      "title": "纸面与光线",
+      "fields": {
+        "paper": {
+          "label": "纸面底色",
+          "value": "#edddbf",
+          "type": "color"
+        },
+        "paperMix": {
+          "label": "底色占比",
+          "value": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "type": "range"
+        },
+        "vignette": {
+          "label": "暗角强度",
+          "value": 1,
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "type": "range"
+        }
+      }
+    },
+    {
+      "title": "扑镜转场",
+      "fields": {
+        "start": {
+          "label": "开始时间 · 秒",
+          "value": 2.89,
+          "min": 0,
+          "max": 3.16,
+          "step": 0.01,
+          "type": "range"
+        },
+        "length": {
+          "label": "持续时间 · 秒",
+          "value": 0.31,
+          "min": 0.04,
+          "max": 3.2,
+          "step": 0.01,
+          "type": "range"
+        },
+        "wipe": {
+          "label": "扑镜方向",
+          "value": "left",
+          "options": {
+            "left": "从右向左",
+            "right": "从左向右",
+            "up": "从下向上",
+            "down": "从上向下",
+            "off": "关闭"
+          },
+          "type": "select"
+        }
+      }
+    }
+  ],
+  "presets": {
+    "原片": {},
+    "骤雨": {
+      "count": 151,
+      "size": 0.81,
+      "speed": 1.24,
+      "direction": "down",
+      "spread": 1.36,
+      "spin": 1.45,
+      "flip": 1.15,
+      "blur": 0.55,
+      "wipe": "down",
+      "ink": "#173e33"
+    },
+    "慢镜": {
+      "count": 39,
+      "size": 1.65,
+      "speed": 0.51,
+      "spread": 1.15,
+      "spin": 0.6,
+      "flip": 0.5,
+      "person": 0.92,
+      "zoom": 180,
+      "appear": 0.44,
+      "length": 0.68,
+      "start": 2.52,
+      "wipe": "up"
+    },
+    "墨绿": {
+      "count": 70,
+      "direction": "right",
+      "person": 0.95,
+      "x": 810,
+      "textX": 1490,
+      "ink": "#ffe1a0",
+      "paper": "#082f22",
+      "paperMix": 0.79,
+      "vignette": 1.48,
+      "wipe": "right"
+    }
+  }
+}

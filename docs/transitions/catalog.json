@@ -1,0 +1,16 @@
+[
+  {
+    "id": "flying-money",
+    "title": "飞钞开场",
+    "tags": [
+      "开场",
+      "遮挡"
+    ],
+    "type": "code",
+    "duration": 3.2,
+    "ratio": "16:9",
+    "preview": "preview.mp4",
+    "cover": "cover.jpg",
+    "method": "前景遮挡"
+  }
+]
