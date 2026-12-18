@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#151412">
+<title>飞钞开场 · 动效预览</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#e9c18b;--dim:#b4aea4}
+body{margin:0;background:#151412;color:#faf4e8;font:15px/1.5 system-ui,"PingFang SC",sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(1100px,92vw,calc((100svh - 195px)*16/9));min-width:min(92vw,520px);padding:25px 0}
+header,footer,.group{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{align-items:end;margin-bottom:18px}
+h1{font:900 clamp(26px,3vw,38px)/1.12 "Songti SC",STSong,serif;letter-spacing:.06em;margin:0}
+small{color:var(--dim);font:12px/1.5 ui-monospace,monospace;letter-spacing:.06em}
+.tag{display:flex;align-items:center;color:var(--gold);font-size:12px;letter-spacing:.16em;margin-bottom:9px}
+.tag:before{content:"";background:currentColor;width:20px;height:2px;margin-right:9px}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:9px;background:#080807;box-shadow:0 12px 44px #0003}
+footer{margin-top:16px;flex-wrap:wrap}
+button,a{font:inherit;font-size:14px;color:inherit}
+button{background:#252420;border:1px solid #454139;border-radius:7px;padding:9px 15px;min-height:42px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--gold)}
+button[aria-pressed=true]{background:var(--gold);color:#201a12;border-color:var(--gold)}
+.group{gap:6px}
+#rates button{font-variant-numeric:tabular-nums;min-width:61px}
+a{color:var(--gold)}
+@media(max-width:540px){main{width:94vw;min-width:0}header{margin-bottom:13px}small{font-size:10px}button{padding:8px 10px;font-size:13px}#rates button{min-width:47px}.group{gap:4px}footer{gap:6px}}
+@media(max-height:500px) and (orientation:landscape){main{min-width:0;width:min(94vw,calc((100svh - 68px)*16/9));padding:4px 0}header{display:none}footer{margin-top:6px}button{min-height:34px;padding:5px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="tag">动效预览　/　01</div><h1>飞钞开场</h1></div><small>3.20 s　·　1080p　·　30 fps</small></header>
+<video id="film" controls autoplay muted loop playsinline webkit-playsinline preload="auto" poster="cover.jpg" src="preview.mp4" aria-label="飞钞开场，3.2 秒循环预览"></video>
+<footer>
+<div class="group"><button id="again">重播</button><button id="sound">开启声音</button></div>
+<div class="group" id="rates" role="group" aria-label="播放速度"><button data-speed="0.25">0.25×</button><button data-speed="0.5">0.5×</button><button data-speed="1" aria-pressed="true">1×</button></div>
+</footer>
+<p hidden id="hint"></p>
+</main>
+<script>
+const video=document.querySelector('#film'), sound=document.querySelector('#sound'), hint=document.querySelector('#hint');
+const buttons=document.querySelectorAll('[data-speed]');
+function sync(){
+  sound.textContent=video.muted||!video.volume?'开启声音':'静音';
+  for(const b of buttons)b.setAttribute('aria-pressed',Number(b.dataset.speed)===video.playbackRate);
+}
+function failed(){
+  hint.hidden=false;
+  hint.innerHTML='网页播放器加载失败，<a href="preview.mp4">直接打开视频</a>';
+}
+async function play(){
+  if(video.error){failed();return}
+  try{await video.play()}catch(e){
+    if(e.name==='NotAllowedError'){hint.textContent='轻点视频开始播放';hint.hidden=false}
+    else if(e.name!=='AbortError')failed();
+  }
+}
+video.addEventListener('playing',()=>{hint.hidden=true});
+video.addEventListener('error',failed);
+video.addEventListener('volumechange',sync);
+video.addEventListener('ratechange',sync);
+sound.onclick=()=>{
+  if(video.muted||!video.volume){video.muted=false;if(!video.volume)video.volume=1;play()}
+  else video.muted=true;
+  sync();
+};
+document.querySelector('#again').onclick=()=>{video.currentTime=0;play()};
+for(const b of buttons)b.onclick=()=>{video.playbackRate=Number(b.dataset.speed);sync();play()};
+video.muted=true;sync();play();
+</script>
+</body>
+</html>
